@@ -1,0 +1,348 @@
+/* ===========================
+   デジタル名刺 - Style Sheet
+   =========================== */
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Noto Sans JP', 'Inter', sans-serif;
+  background: linear-gradient(165deg, #FEFCFA 0%, #F8F4EF 35%, #F5F0EB 65%, #F0EBE3 100%);
+  color: #2C2C2E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* --- Card Container --- */
+.card {
+  width: 100%;
+  max-width: 400px;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 2rem 1.5rem;
+  position: relative;
+}
+
+/* --- Decorative Elements --- */
+.card::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(212, 195, 176, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  bottom: -40px;
+  left: -40px;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, rgba(196, 178, 159, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* --- Profile Icon --- */
+.profile-icon {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(180, 160, 140, 0.25);
+  box-shadow: 0 4px 20px rgba(180, 160, 140, 0.15),
+              0 0 0 6px rgba(245, 240, 235, 0.6);
+  margin-bottom: 1.2rem;
+  flex-shrink: 0;
+  animation: fadeInDown 0.6s ease-out both;
+}
+
+.profile-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+/* --- Title / Tagline --- */
+.title {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: #8A7E74;
+  text-align: center;
+  margin-bottom: 0.3rem;
+  animation: fadeIn 0.6s ease-out 0.15s both;
+}
+
+/* --- Name --- */
+.name {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #2C2C2E;
+  text-align: center;
+  margin-bottom: 1.8rem;
+  position: relative;
+  animation: fadeIn 0.6s ease-out 0.3s both;
+}
+
+.name::after {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #C4B29F, transparent);
+  margin: 0.6rem auto 0;
+  border-radius: 1px;
+}
+
+/* --- Buttons Container --- */
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 300px;
+}
+
+/* --- Button Base --- */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.85rem 1.2rem;
+  border-radius: 14px;
+  border: none;
+  font-family: 'Noto Sans JP', 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn i {
+  font-size: 1.05rem;
+  width: 1.2rem;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* --- Contact Save Button --- */
+.btn-contact {
+  background: linear-gradient(135deg, #3A3632 0%, #2C2C2E 100%);
+  color: #FEFCFA;
+  box-shadow: 0 4px 14px rgba(44, 44, 46, 0.2),
+              0 1px 3px rgba(44, 44, 46, 0.1);
+  animation: fadeInUp 0.5s ease-out 0.4s both;
+}
+
+.btn-contact:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(44, 44, 46, 0.3),
+              0 2px 6px rgba(44, 44, 46, 0.15);
+}
+
+.btn-contact:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(44, 44, 46, 0.2);
+}
+
+/* --- Instagram Button --- */
+.btn-instagram {
+  background: #FFFFFF;
+  color: #2C2C2E;
+  border: 1.5px solid rgba(180, 160, 140, 0.2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  animation: fadeInUp 0.5s ease-out 0.5s both;
+}
+
+.btn-instagram i {
+  background: linear-gradient(45deg, #F09433, #E6683C, #DC2743, #CC2366, #BC1888);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 1.1rem;
+}
+
+.btn-instagram:hover {
+  transform: translateY(-2px);
+  border-color: rgba(225, 48, 108, 0.3);
+  box-shadow: 0 4px 16px rgba(225, 48, 108, 0.1);
+}
+
+.btn-instagram:active {
+  transform: translateY(0);
+}
+
+/* --- Note Button --- */
+.btn-note {
+  background: #FFFFFF;
+  color: #2C2C2E;
+  border: 1.5px solid rgba(180, 160, 140, 0.2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  animation: fadeInUp 0.5s ease-out 0.6s both;
+}
+
+.btn-note .note-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  flex-shrink: 0;
+}
+
+.btn-note .note-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.btn-note:hover {
+  transform: translateY(-2px);
+  border-color: rgba(65, 195, 143, 0.4);
+  box-shadow: 0 4px 16px rgba(65, 195, 143, 0.12);
+}
+
+.btn-note:active {
+  transform: translateY(0);
+}
+
+/* --- GitHub / Portfolio Button --- */
+.btn-github {
+  background: #FFFFFF;
+  color: #2C2C2E;
+  border: 1.5px solid rgba(180, 160, 140, 0.2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  animation: fadeInUp 0.5s ease-out 0.7s both;
+}
+
+.btn-github i {
+  color: #333;
+  font-size: 1.1rem;
+}
+
+.btn-github:hover {
+  transform: translateY(-2px);
+  border-color: rgba(51, 51, 51, 0.3);
+  box-shadow: 0 4px 16px rgba(51, 51, 51, 0.1);
+}
+
+.btn-github:active {
+  transform: translateY(0);
+}
+
+/* --- Footer --- */
+.footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  font-size: 0.6rem;
+  color: #C4B29F;
+  letter-spacing: 0.08em;
+  animation: fadeIn 0.6s ease-out 0.8s both;
+}
+
+/* --- Animations --- */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-height: 600px) {
+  .profile-icon {
+    width: 90px;
+    height: 90px;
+    margin-bottom: 0.8rem;
+  }
+
+  .name {
+    font-size: 1.3rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .title {
+    font-size: 0.65rem;
+  }
+
+  .buttons {
+    gap: 0.5rem;
+  }
+
+  .btn {
+    padding: 0.7rem 1rem;
+    font-size: 0.8rem;
+  }
+
+  .card {
+    padding: 1.5rem 1.5rem;
+  }
+}
+
+@media (min-height: 750px) {
+  .profile-icon {
+    width: 130px;
+    height: 130px;
+    margin-bottom: 1.5rem;
+  }
+
+  .name {
+    margin-bottom: 2.2rem;
+  }
+
+  .buttons {
+    gap: 0.85rem;
+  }
+}

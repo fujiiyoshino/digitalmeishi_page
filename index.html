@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>藤井慶乃 | 保育士 × Webクリエイター</title>
+  <meta name="description" content="藤井慶乃 - 保育士・幼稚園教諭 × Webクリエイター のデジタル名刺">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F5F0EB">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="card">
+
+    <!-- Profile Icon -->
+    <div class="profile-icon" id="profile-icon">
+      <img src="images/Fujii WEB.png" alt="のんのプロフィールアイコン" width="130" height="130">
+    </div>
+
+    <!-- Title -->
+    <p class="title">保育士・幼稚園教諭 × Webクリエイター</p>
+
+    <!-- Name -->
+    <h1 class="name">藤井慶乃</h1>
+
+    <!-- Buttons -->
+    <div class="buttons">
+
+      <!-- 連絡先の保存 (vCard) -->
+      <button class="btn btn-contact" id="btn-save-contact" type="button" aria-label="連絡先を保存">
+        <i class="fas fa-address-book"></i>
+        連絡先を保存
+      </button>
+
+      <!-- Instagram -->
+      <a class="btn btn-instagram" href="https://www.instagram.com/fujii.web?igsh=dmdmaWMwM291ZHNy&utm_source=qr"
+        target="_blank" rel="noopener noreferrer" id="btn-instagram" aria-label="Instagramを開く">
+        <i class="fab fa-instagram"></i>
+        Instagram
+      </a>
+
+      <!-- note -->
+      <a class="btn btn-note" href="https://note.com/fuijiiyoshino" target="_blank" rel="noopener noreferrer"
+        id="btn-note" aria-label="noteを開く">
+        <span class="note-icon">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="5" y="5" width="50" height="50" rx="12" fill="#41C38F" />
+            <path d="M20 20h8v20h-8zM32 15h8v25h-8z" fill="#fff" />
+          </svg>
+        </span>
+        note
+      </a>
+
+      <!-- Portfolio / GitHub -->
+      <a class="btn btn-github" href="https://fujiiyoshino.github.io/my-portfolio/" target="_blank"
+        rel="noopener noreferrer" id="btn-github" aria-label="ポートフォリオを開く">
+        <i class="fab fa-github"></i>
+        Portfolio
+      </a>
+
+    </div>
+
+    <!-- Footer -->
+    <p class="footer">© non's digital card</p>
+
+  </div>
+
+  <!-- vCard Download Script -->
+  <script>
+    document.getElementById('btn-save-contact').addEventListener('click', function () {
+      const a = document.createElement('a');
+      a.href = '藤井慶乃.vcf';
+      a.download = '藤井慶乃.vcf';
+      document.body.appendChild(a);
+      a.click();
+
+      // クリーンアップ
+      setTimeout(function () {
+        document.body.removeChild(a);
+      }, 100);
+    });
+  </script>
+
+</body>
+
+</html>
